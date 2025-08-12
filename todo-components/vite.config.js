@@ -1,0 +1,28 @@
+import { defineConfig } from 'vite'
+import federation from "@originjs/vite-plugin-federation";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    federation({
+      name: "todo-components",
+      filename: "remoteEntry.js",
+      exposes: {
+        "./List": "./src/components/List.jsx",
+        "./Input": "./src/components/Input.jsx",
+      },
+      shared: ["react"],
+    }),
+  ],
+  build: {
+    modulePreload: false,
+    target: "esnext",
+    minify: false,
+    cssCodeSplit: false,
+  },
+  preview: {
+    port: 4173,
+    strictPort: true,
+  }
+});
